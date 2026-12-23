@@ -1,0 +1,1093 @@
+/* Each chapter still has a full, natural layout. Tall chapters scroll normally. */
+.chapter {
+  position: relative;
+  display: flow-root;
+  --blue-ink: #182b57;
+  --frost: #ebf3ff;
+  --chapter-bg: radial-gradient(ellipse at 75% 30%, #dceaff, transparent 60%), #f7faff;
+}
+.chapter section.block,
+.chapter .closing,
+.chapter .F .hero,
+.chapter .E .hero,
+.chapter footer {
+  display: grid;
+  align-items: center;
+  background: var(--chapter-bg);
+  padding-block: clamp(58px, 7.4svh, 118px);
+  border: 0;
+  overflow: visible;
+  color: var(--blue-ink);
+}
+html.flowing:not(.still) .chapter-pin > :is(section, footer),
+html.flowing:not(.still) .chapter .hero {
+  min-height: var(--screen);
+}
+.chapter .block > .wrap,
+.chapter .closing > .wrap,
+.chapter footer > .wrap {
+  width: min(86%, 1344px);
+}
+.chapter .wrap {
+  position: relative;
+}
+.chapter .block h2 {
+  font-size: clamp(44px, min(4.7vw, 8svh), 80px);
+  letter-spacing: -0.054em;
+  line-height: 1.045;
+  margin-bottom: clamp(22px, 3.5svh, 45px);
+}
+.chapter .block .ey,
+.chapter .closing .ey,
+.chapter .F .ey {
+  letter-spacing: 0.11em;
+  font-size: clamp(11px, 0.95vw, 15px);
+  margin-bottom: 1.5em;
+}
+.chapter .block .ey {
+  color: #2554a8;
+}
+.chapter .block .ey:before {
+  display: none;
+}
+.chapter .block p {
+  line-height: 1.47;
+  text-wrap: pretty;
+}
+.chapter .reveal.seen,
+.chapter .F.seen .flowart {
+  animation: none;
+}
+.chapter .F .flowart {
+  transform: none;
+}
+.chapter[data-scene='conflict'],
+.chapter[data-scene='invitation'],
+.chapter[data-scene='scope'] {
+  --chapter-bg:
+    radial-gradient(ellipse at 50% 76%, #264999 0%, transparent 53%),
+    radial-gradient(#749edd33 1px, transparent 1.2px) center / 24px 24px, #101e49;
+  --blue-ink: white;
+}
+.chapter .F .hero {
+  padding-block: clamp(24px, 4vh, 60px) 12px;
+}
+.chapter .F .flowtext {
+  padding-top: 0;
+}
+.chapter .F .map {
+  margin-block: clamp(18px, 4vh, 44px);
+}
+.chapter .F h2 {
+  font-size: clamp(44px, 5.2vw, 88px);
+}
+.chapter .F .labels {
+  min-height: 48px;
+}
+.chapter .F .issue {
+  box-shadow: 0 24px 50px -14px #05123288;
+  position: relative;
+}
+.chapter .F .issue a {
+  cursor: pointer;
+}
+.chapter .flowart {
+  transform-origin: center;
+}
+.chapter .flowart > g[transform] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chapter .sources button,
+.chapter .file button {
+  transition:
+    background 0.24s,
+    border-color 0.24s;
+}
+.chapter .sources button:hover {
+  border-color: #fcdb60;
+}
+.chapter .file button:hover {
+  background: #ffce54;
+}
+.chapter[data-scene='engineer'] {
+  --chapter-bg: #142454;
+}
+.chapter .E .hero {
+  padding: 0;
+}
+.chapter .E .hero > .wrap {
+  width: 100%;
+  max-width: none;
+}
+.chapter .E .portrait {
+  border-radius: 0;
+  margin: 0;
+  overflow: visible;
+}
+.chapter .E .story {
+  background: none;
+  padding: 7vw;
+  min-height: clamp(580px, calc(var(--screen, 90svh) - 72px), 1120px);
+}
+.chapter .E .labels {
+  width: 86%;
+  margin: auto;
+  color: #e0ecff;
+  min-height: 72px;
+}
+.chapter .E .labels :is(.tag, a),
+.chapter .E .labels b:before {
+  color: #c4d8ff;
+}
+.chapter .lab {
+  background: none;
+  overflow: visible;
+}
+.chapter .E .lab img {
+  transform: none;
+  display: block;
+  clip-path: inset(0 round 0 0 0 42px);
+}
+.chapter .lab .file {
+  border-radius: 10px;
+  background: #fff;
+}
+.chapter .E .story .intro {
+  margin-bottom: 15px;
+}
+.chapter[data-scene='roles'],
+.chapter[data-scene='company'] {
+  --chapter-bg:
+    radial-gradient(ellipse at 20% 19%, #fff, transparent 60%),
+    radial-gradient(#97b4eb44 1px, transparent 1.2px) center/22px 22px, #eaf2ff;
+}
+.chapter .reviews {
+  gap: clamp(16px, 2vw, 32px);
+  margin-top: clamp(28px, 5svh, 59px);
+}
+.chapter .reviews article {
+  padding: clamp(22px, 2.35vw, 40px);
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #fff 25%, #f8faff);
+  border: 1px solid #bfd0ee;
+  box-shadow:
+    0 25px 39px -26px #17387345,
+    0 3px 5px #0b368109;
+  transition:
+    box-shadow 0.28s,
+    border-color 0.28s;
+  isolation: isolate;
+}
+.chapter .reviews article:hover {
+  border-color: #4077da;
+  box-shadow: 0 22px 42px -19px #17387345;
+}
+.chapter .reviews .tag {
+  font-size: clamp(10px, 0.84vw, 14px);
+  color: #355389;
+}
+.chapter-icon {
+  display: block;
+  width: clamp(70px, 6.4vw, 104px);
+  color: #214888;
+  margin-bottom: clamp(20px, 3svh, 32px);
+  transition:
+    rotate 0.36s,
+    scale 0.36s;
+}
+.chapter .reviews article:hover .chapter-icon {
+  rotate: -5deg;
+  scale: 1.08;
+}
+.chapter .reviews article:after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 105px;
+  border-top-right-radius: inherit;
+  background: repeating-linear-gradient(115deg, transparent 0px 5px, #86a7ef8c 5px 6px);
+  mask-image: radial-gradient(ellipse at 85% 0%, #000, transparent 74%);
+}
+.chapter .reviews h3 {
+  font-size: clamp(22px, 2vw, 33px);
+  line-height: 1.12;
+  margin: 0.59em 0 0.2em;
+}
+.chapter .reviews p {
+  font-size: clamp(16px, 1.32vw, 20px);
+  margin-bottom: 1.75em;
+}
+.chapter .reviews a {
+  font-size: clamp(15px, 1.14vw, 18px);
+}
+.chapter .reviews a:hover {
+  text-decoration: underline;
+}
+.chapter #statistics,
+.chapter #statistics .ey,
+.chapter .closing {
+  color: white;
+}
+.chapter #statistics {
+  background: var(--chapter-bg);
+}
+.chapter #statistics h2 {
+  max-width: 1050px;
+}
+.chapter #statistics .ey,
+.chapter .closing .ey {
+  color: #abcaff;
+}
+.chapter #statistics p {
+  max-width: 900px;
+}
+.chapter .stats {
+  gap: 3%;
+  margin: clamp(32px, 5svh, 72px) auto;
+}
+.chapter .stats article {
+  font-size: clamp(17px, 1.36vw, 24px);
+  position: relative;
+  padding: 14px 0 0;
+}
+.chapter .stats b {
+  line-height: 1.26;
+  font-size: clamp(60px, 7vw, 125px);
+  margin-bottom: 0.06em;
+}
+.scope-art {
+  position: absolute;
+  right: 2%;
+  top: 1.35em;
+  width: min(32%, 136px);
+}
+.chapter[data-scene='sample'] {
+  --chapter-bg: linear-gradient(160deg, #fafdff, #e3eeff);
+}
+.chapter #dashboard {
+  padding-block: clamp(36px, 5vh, 84px);
+}
+.chapter #dashboard h2 {
+  margin-bottom: 18px;
+}
+.chapter #dashboard .measure {
+  max-width: 860px;
+}
+.chapter .analytics {
+  box-shadow: 0 30px 65px -26px #14347d32;
+  margin-top: clamp(24px, 4svh, 46px);
+}
+.chapter .analytics .trend {
+  border-block-color: #d3dff1;
+}
+.chapter[data-scene='offer'] {
+  --chapter-bg: radial-gradient(ellipse at 80% 50%, #cddeff, transparent 52%), #f7faff;
+}
+.chapter #pricing .two {
+  align-items: center;
+}
+.chapter #pricing h2,
+.chapter .trust-copy h2,
+.chapter .faq h2 {
+  text-wrap: pretty;
+}
+.chapter #pricing .record {
+  background: linear-gradient(118deg, #fcfdff, #fff);
+  overflow: hidden;
+  position: relative;
+  padding: 0 clamp(24px, 3vw, 52px) clamp(30px, 3vw, 50px);
+  border-radius: 23px;
+  border: 1px solid #c7d8f2;
+  box-shadow:
+    0 28px 75px -18px #11368633,
+    0 2px 6px #17437a19;
+}
+.offer-band {
+  background: linear-gradient(114deg, #142856, #265bd0);
+  margin-inline: clamp(-52px, -3vw, -24px);
+  margin-bottom: clamp(22px, 3vw, 45px);
+}
+.offer-band svg {
+  display: block;
+  width: 100%;
+  height: clamp(60px, 7vw, 112px);
+}
+.chapter #pricing .tag {
+  color: #264d97;
+  font-size: clamp(11px, 0.89vw, 15px);
+}
+.chapter .price {
+  font-size: clamp(36px, 4.2vw, 72px);
+  margin: 8px 0 20px;
+  border-bottom: 2px dashed #bbcef2;
+  padding-bottom: 22px;
+  letter-spacing: -0.06em;
+}
+.chapter #pricing .record p {
+  color: #48587b;
+  margin-bottom: 1.4em;
+}
+.chapter #pricing .record .textlink {
+  font-weight: 650;
+}
+.chapter[data-scene='company'] {
+  --chapter-bg: linear-gradient(120deg, #e7efff, #f6faff);
+}
+.chapter[data-scene='company'] h2 {
+  max-width: 1120px;
+}
+.chapter[data-scene='trust'],
+.chapter[data-scene='questions'] {
+  --chapter-bg:
+    radial-gradient(#88aae538 1px, transparent 1.2px) center/22px 22px,
+    radial-gradient(ellipse at 18% 46%, #deebff, transparent 58%), #fafdff;
+}
+.chapter[data-scene='trust'] .wrap,
+.chapter .faq .wrap,
+.chapter .closing .wrap {
+  display: grid;
+  grid-template-columns: 40% 53%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+}
+.chapter .trust-copy .two {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1em;
+}
+.trust-copy p {
+  color: #41577f;
+  max-width: 34em;
+}
+.trust-copy .textlink {
+  display: block;
+  margin-top: 1.6em;
+}
+.chapter-emblem {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: min(62svh, 570px);
+  justify-self: center;
+}
+.chapter-emblem svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.faceplate {
+  color: #316cce;
+  transform: rotate(var(--dial, 0deg));
+}
+.chapter-emblem .emblem-front {
+  filter: drop-shadow(0 19px 14px #0c419842);
+}
+.shield-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--undrawn, 0);
+}
+.chapter .faq .steps {
+  grid-area: 1/2/4/3;
+  align-self: center;
+}
+.chapter .faq .ey {
+  grid-area: 1/1;
+  align-self: end;
+}
+.chapter .faq h2 {
+  grid-area: 2/1;
+  margin-bottom: 20px;
+}
+.question-art {
+  grid-area: 3/1;
+  width: min(76%, 38svh);
+}
+.chapter .faq .steps summary {
+  padding-right: 30px;
+  position: relative;
+}
+.chapter .faq summary:after {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #2454ba;
+}
+.chapter .faq .steps details {
+  padding: clamp(16px, 2.65vh, 29px) 0;
+  border-color: #b9cfee;
+}
+.chapter .faq .steps p {
+  font-size: 17px;
+}
+.chapter .closing {
+  text-align: left;
+  padding-inline: 0;
+}
+.chapter .closing:before,
+.chapter .closing:after {
+  display: none;
+}
+.chapter .closing h2 {
+  font-size: clamp(44px, 5vw, 90px);
+  margin: 0;
+}
+.chapter .closing br {
+  display: none;
+}
+.chapter .closing .ey,
+.chapter .closing .actions {
+  justify-content: start;
+}
+.chapter .closing p {
+  font-size: clamp(18px, 1.53vw, 23px);
+  max-width: 26em;
+  margin: 25px 0;
+}
+.chapter .closing .actions {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.closing-art .faceplate {
+  color: #a7caff;
+}
+.closing-art canvas {
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  inset: 2%;
+  filter: drop-shadow(0 18px 20px #051c58a6);
+}
+.closing-art:before {
+  content: '';
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(#82baff66, transparent 73%);
+}
+.chapter .closing-art {
+  filter: drop-shadow(0 18px 20px #051c58a6);
+}
+.chapter[data-scene='brand'] {
+  --chapter-bg: linear-gradient(180deg, #eaf2ff, white 80%);
+}
+.chapter footer .logo {
+  font-size: min(10.45vw, 163px);
+  gap: 0.17em;
+  line-height: 1.15;
+  letter-spacing: -0.076em;
+  padding: 0 0 0.34em;
+  font-weight: 760;
+  text-decoration: none;
+  border-bottom: 1px solid #bbcced;
+}
+.chapter .incoming .logo {
+  border-bottom-color: rgb(187 204 237 / var(--lift, 0));
+}
+.chapter footer .logo svg {
+  width: 1.04em;
+  flex-shrink: 0;
+}
+.chapter .footgrid {
+  padding-block: clamp(40px, 7svh, 88px);
+}
+.chapter .footgrid p {
+  margin-top: 6px;
+}
+.chapter .footgrid a {
+  color: #425678;
+}
+.chapter .footgrid a:hover {
+  color: #2159bf;
+}
+.chapter .footgrid b {
+  font-size: 18px;
+}
+.chapter .fine {
+  border-color: #c7d7f1;
+}
+@media (max-width: 1000px) {
+  .chapter .stats {
+    gap: 18px;
+  }
+  .chapter .reviews article {
+    padding: 22px;
+  }
+  .chapter .reviews h3 {
+    font-size: 21px;
+  }
+  .chapter .reviews .tag {
+    letter-spacing: 0.03em;
+  }
+  .chapter .reviews p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .chapter .E .hero {
+    padding-bottom: 0;
+  }
+  .chapter .E .portrait {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .chapter .E .lab {
+    height: clamp(270px, 41svh, 500px);
+  }
+  .chapter .E .story {
+    padding: 30px 7%;
+    min-height: 0;
+  }
+  .chapter .E .story .intro {
+    margin: 14px 0 0;
+    font-size: 17px;
+  }
+  .chapter .E .lab img {
+    clip-path: none;
+    object-position: 50% 32%;
+  }
+  .chapter .E .labels {
+    min-height: 60px;
+  }
+  .chapter .E h2 {
+    font-size: clamp(40px, 6vw, 60px);
+  }
+  .chapter .E h2 br {
+    display: none;
+  }
+
+  .chapter .reviews {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .chapter .reviews article {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    column-gap: 18px;
+  }
+  .chapter .reviews article > :not(svg) {
+    grid-column: 2;
+  }
+  .chapter-icon {
+    grid-area: 1/1/5/2;
+    margin: 0;
+    width: 100%;
+    align-self: center;
+  }
+  .chapter .reviews p {
+    margin: 5px 0 13px;
+  }
+  .chapter .reviews h3 {
+    margin: 0.22em 0 0;
+  }
+  .chapter #pricing .two {
+    gap: 36px;
+  }
+  .chapter .block h2 {
+    font-size: clamp(34px, 6vw, 50px);
+  }
+  .chapter .block .ey,
+  .chapter .closing .ey {
+    margin-bottom: 14px;
+  }
+  .chapter[data-scene='trust'] .wrap,
+  .chapter .closing .wrap,
+  .chapter .faq .wrap {
+    grid-template-columns: 1fr;
+  }
+  .chapter .trust-copy .two {
+    gap: 0.65em;
+  }
+  .chapter-emblem {
+    width: min(62vw, 35svh);
+  }
+  .chapter .faq .steps {
+    grid-area: auto;
+  }
+  .chapter .faq h2 {
+    margin-bottom: 8px;
+  }
+  .chapter .faq .steps details {
+    padding: 15px 0;
+  }
+  .chapter .faq .steps summary {
+    font-size: 17px;
+  }
+  .question-art {
+    width: min(38vw, 20svh);
+    margin-bottom: 15px;
+  }
+  .chapter .closing {
+    text-align: center;
+  }
+  .chapter .closing .ey,
+  .chapter .closing .actions {
+    justify-content: center;
+  }
+  .chapter .closing h2 {
+    font-size: clamp(37px, 6.6vw, 64px);
+  }
+  .chapter .closing p {
+    margin: 20px auto;
+  }
+  .chapter .closing .actions .btn {
+    padding: 14px 18px;
+  }
+  .chapter .closing .actions {
+    gap: 12px;
+  }
+  .chapter .closing-copy,
+  .chapter .trust-copy {
+    margin-top: 25px;
+  }
+  .chapter .footgrid {
+    gap: 22px;
+  }
+}
+@media (max-width: 680px) {
+  .chapter section.block,
+  .chapter .closing,
+  .chapter footer {
+    padding-block: 46px;
+  }
+  .chapter .block h2,
+  .chapter .F h2 {
+    font-size: clamp(32px, 8.6vw, 45px);
+  }
+  .chapter .F .map {
+    margin-block: 22px;
+  }
+  .chapter .F .hero {
+    padding-top: 36px;
+  }
+  .chapter .F .flowart {
+    height: clamp(142px, 22svh, 200px);
+  }
+  .chapter .F .hero .intro {
+    font-size: 16px;
+    margin: 12px auto 16px;
+  }
+  .chapter .F .actions {
+    margin-top: 10px;
+  }
+  .chapter .reviews {
+    margin-top: 24px;
+  }
+  .chapter .reviews article {
+    grid-template-columns: 39px 1fr;
+    column-gap: 12px;
+    padding: 18px;
+  }
+  .chapter .reviews article:after {
+    height: 50px;
+    width: 25%;
+  }
+  .chapter .chapter-icon {
+    align-self: start;
+  }
+  .chapter .reviews h3 {
+    font-size: 20px;
+  }
+  .chapter .reviews .tag {
+    font-size: 10px;
+  }
+  .chapter .reviews p {
+    margin: 7px 0 10px;
+    line-height: 1.34;
+  }
+  .chapter .stats {
+    margin-block: 25px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .chapter .stats article {
+    display: grid;
+    grid-template-columns: 66px 1fr 17%;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .chapter .stats article b {
+    font-size: 42px;
+    width: auto;
+  }
+  .scope-art {
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    width: 100%;
+  }
+  .chapter .stats b {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .chapter .price {
+    font-size: clamp(29px, 8.8vw, 47px);
+  }
+  .chapter .price span {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .chapter .closing h2 {
+    font-size: clamp(36px, 9vw, 47px);
+  }
+  .chapter .closing-art {
+    width: min(66vw, 33svh);
+  }
+  .chapter .E .file {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .chapter .E .file b {
+    font-size: 16px;
+  }
+  .chapter .E .file button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .chapter .E .file .micro {
+    font-size: 10px;
+  }
+  .chapter .E .labels {
+    font-size: 12px;
+  }
+  .chapter .footgrid {
+    padding-block: 25px;
+    gap: 22px 14px;
+  }
+  .chapter .footgrid > div {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .chapter .footgrid > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chapter .footgrid > div:first-child p {
+    margin: 0;
+  }
+  .chapter .fine {
+    padding-block: 20px 0;
+  }
+  .chapter .footgrid b {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+}
+.chapter .E h2 {
+  word-spacing: 0.04em;
+}
+.chapter .E h2 em {
+  display: inline-block;
+}
+@media (max-width: 900px) {
+  .chapter .E .story h2 em {
+    margin-left: 0.16em;
+  }
+}
+
+/* Each wrapper always occupies precisely the height of its own content.
+   The extra space belongs to the sticky child only. */
+.flowing .chapter {
+  overflow-anchor: none;
+  isolation: isolate;
+  pointer-events: none;
+}
+.chapter-pin {
+  display: flow-root;
+}
+.chapter-pin > * {
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+}
+.chapter-pin.arrive {
+  margin-top: calc(-1 * var(--screen));
+}
+.chapter-pin.leave {
+  margin-bottom: calc(-1 * var(--screen));
+}
+.chapter-pin:is(.arrive, .leave)::after,
+.flowing #story:not(.posteronly)::after {
+  content: '';
+  display: block;
+  height: var(--screen);
+  pointer-events: none;
+}
+html.flowing:not(.still) #story:not(.posteronly) {
+  margin-bottom: calc(-1 * (var(--solar-extra, 0px) + var(--screen)));
+}
+.chapter-pin > .in-flight {
+  position: sticky;
+  top: var(--pin);
+  will-change: opacity;
+}
+.chapter .in-flight .flowart,
+.chapter .in-flight .trend svg {
+  transform-origin: center;
+  overflow: visible;
+}
+.chapter .in-flight .trend {
+  overflow: visible;
+  border-color: rgb(211 223 241 / var(--panel, 1));
+}
+.chapter .in-flight .analytics {
+  background-color: rgb(255 255 255 / var(--panel, 1));
+  border-color: rgb(180 199 239 / var(--panel, 1));
+  box-shadow: 0 30px 65px -26px rgb(20 52 125 / calc(0.2 * var(--panel, 1)));
+}
+.chapter .in-flight .flowart > :not(g[transform]) {
+  opacity: var(--signal, 1);
+}
+.chapter .outgoing .flowart .query {
+  opacity: var(--signal, 1);
+}
+.chapter .in-flight .issue > *,
+.chapter .in-flight .file > *,
+.chapter .in-flight .reviews article > :not(svg),
+.chapter .in-flight .record > :not(.offer-band) {
+  opacity: var(--ink-layer, 1);
+}
+.chapter .in-flight .reviews article:after {
+  opacity: var(--ink-layer, 1);
+}
+.chapter .in-flight .chapter-icon {
+  transform-origin: 50% 50%;
+}
+.chapter .in-flight .reviews article,
+.chapter .in-flight .chapter-icon {
+  transition: none;
+}
+.chapter .in-flight .faceplate {
+  opacity: var(--face, 1);
+}
+.chapter .in-flight .emblem-front {
+  transform-origin: center;
+}
+.chapter .in-flight .offer-band svg {
+  overflow: visible;
+}
+.chapter .in-flight .offer-band {
+  overflow: hidden;
+}
+.chapter .in-flight .trend svg > :not(.trendpath) {
+  opacity: var(--panel, 1);
+}
+.chapter .in-flight .trendpath {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+.chapter .incoming .logo {
+  border-bottom-color: rgb(187 204 237 / var(--line, 0));
+}
+.chapter .incoming .logo svg {
+  overflow: visible;
+}
+.chapter section.block.incoming,
+.chapter .chapter-pin > .incoming,
+.chapter .incoming .hero,
+.chapter #statistics.incoming {
+  background: none;
+}
+.chapter .outgoing:before,
+.chapter .closing.outgoing:before,
+.lens-story .lens-frame:before {
+  content: '';
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background: var(--light, transparent);
+  opacity: var(--exposure, 0);
+  transform: none;
+}
+.chapter .outgoing:is(.E, .F) .hero {
+  background: transparent;
+}
+.chapter .outgoing:is(.E, .F) {
+  background: var(--chapter-bg);
+}
+.chapter .in-flight .scope-art {
+  overflow: visible;
+}
+.chapter .in-flight .stats article {
+  border-color: rgb(172 206 255 / var(--rule, 0.5));
+}
+.chapter .in-flight .stats article b {
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+.chapter .in-flight .record .offer-band {
+  position: relative;
+}
+.chapter .in-flight .closing-art canvas {
+  transform-origin: center;
+}
+.chapter .in-flight .closing-art:before {
+  opacity: var(--face, 1);
+}
+.chapter .in-flight .emblem-front,
+.chapter .in-flight .trend svg,
+.chapter .in-flight .flowart,
+.chapter .in-flight .file,
+.chapter .in-flight .issue,
+.chapter .in-flight .record,
+.chapter .in-flight .reviews article {
+  will-change: transform;
+}
+.chapter[data-scene='engineer'] .outgoing .lab img {
+  transform-origin: center;
+}
+.chapter .in-flight :is(.issue, .file):before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--scan-alpha, 0);
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--scan) - 13%),
+      #a4ceff88 var(--scan),
+      #2c76ef var(--scan),
+      #2c76ef calc(var(--scan) + 2px),
+      transparent calc(var(--scan) + 2px)
+    ),
+    repeating-linear-gradient(
+        90deg,
+        #19366b 0 2px,
+        transparent 2px 4px,
+        #19366b 4px 7px,
+        transparent 7px 9px
+      )
+      93% 50% / 19% 48% no-repeat,
+    linear-gradient(#ffc33f 0 100%) 8% 29% / 23% 10% no-repeat,
+    linear-gradient(#2364c7 0 100%) 13% 51% / 49% 6% no-repeat,
+    linear-gradient(#ccdcf9 0 100%) 20% 70% / 66% 5% no-repeat;
+}
+.chapter .incoming .stats article:before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: linear-gradient(140deg, #264898, #102150);
+  border: 1px solid #98bded;
+  border-radius: 16px;
+  z-index: -1;
+  opacity: var(--tile, 0);
+}
+.flowing .chapter .analytics.seen :is(#barset span, .trendpath) {
+  animation: none;
+}
+.chapter .outgoing .scope-art rect {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chapter .incoming .plots {
+  border-color: rgb(199 213 234 / var(--panel, 1));
+}
+.chapter .incoming .plots article:nth-child(2) {
+  overflow: visible;
+  z-index: 3;
+  border-color: rgb(199 213 234 / var(--line, 1));
+}
+.chapter .incoming .plots article:nth-child(2) .donut {
+  transform-origin: center;
+}
+.chapter .incoming .analytics {
+  overflow: visible;
+}
+.chapter .in-flight .trendpath {
+  stroke-dasharray: none;
+  vector-effect: non-scaling-stroke;
+}
+.chapter .closing-art canvas {
+  width: 144%;
+  height: 144%;
+  inset: -22%;
+}
+.chapter .closing.outgoing:before {
+  mask-image: none;
+}
+.chapter .outgoing:after,
+.chapter .closing.outgoing:after,
+.lens-story .lens-frame:after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: none;
+  transform: none;
+  opacity: var(--blue-light, 0);
+  background: linear-gradient(128deg, #122766, #265cca 68%, #588cf7);
+}
+.chapter[data-scene='company'] .incoming .reviews article:before {
+  content: '';
+  position: absolute;
+  inset: 38% 11% 13%;
+  opacity: var(--lines, 0);
+  background:
+    linear-gradient(#245cc9, #245cc9) left 8% / 54% 9% no-repeat,
+    linear-gradient(#c7d9fb, #c7d9fb) left 37% / 96% 6% no-repeat,
+    linear-gradient(#c7d9fb, #c7d9fb) left 54% / 84% 6% no-repeat,
+    linear-gradient(#c7d9fb, #c7d9fb) left 71% / 91% 6% no-repeat,
+    linear-gradient(#ffd255, #ffd255) left 98% / 30% 9% no-repeat;
+}
+@media (max-width: 900px) {
+  .chapter[data-scene='company'] .incoming .reviews article:before {
+    inset: 16% 8% 16% 28%;
+  }
+}
+/* Stage backdrops are rasterized once and composited as the light changes. */
+.flowing .mast {
+  backdrop-filter: none;
+  background: #fff;
+}
+.chapter .outgoing:before,
+.chapter .outgoing:after,
+#story .outgoing .lens-frame:before,
+#story .outgoing .lens-frame:after {
+  will-change: opacity;
+}
+.flowing .chapter .closing-art {
+  filter: none;
+}
+.flowing .chapter .emblem-front {
+  filter: none;
+}
+.chapter .in-flight .faceplate,
+.chapter .in-flight .closing-art canvas {
+  will-change: transform;
+}
+/* Promote the whole printed instrument. Avoid rerasterizing nested SVG
+   drop shadows on every frame as the paper tilts into the diagram. */
+#story .outgoing .lens-visual {
+  will-change: transform, opacity;
+}
+#story .outgoing :is(.lf-stack, .lf-loupe) {
+  filter: none;
+}
+#story .outgoing .lens-art {
+  will-change: transform;
+}
+.chapter .in-flight .lab img {
+  will-change: opacity, transform, clip-path;
+}
+/* The padded atlas is only needed while the handle is outside the case. */
+.chapter .closing:not(.incoming) .closing-art {
+  overflow: clip;
+}

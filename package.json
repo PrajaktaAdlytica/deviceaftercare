@@ -1,0 +1,27 @@
+{
+  "name": "deviceaftercare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "dev": "node build.mjs && node serve.mjs",
+    "test": "node qa.mjs",
+    "brand": "node brand.mjs"
+  },
+  "engines": {
+    "node": "^22.17.0 || >=24"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "fontkit": "^3.1.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6"
+  }
+}

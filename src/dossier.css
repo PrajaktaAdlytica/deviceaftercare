@@ -1,0 +1,806 @@
+/* The documents share a stage with the exploded assembly. Keep the sheet
+   dimensions relative to the visible part of the pinned hero. */
+.ai-shot {
+  position: absolute;
+  inset: 0;
+  container: review / size;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateZ(0);
+  color: white;
+  --list: 0;
+  --leave: 0;
+  --arrive: 0;
+  --gap: 0;
+  --handover: 0;
+}
+.D .hero {
+  overflow: clip;
+}
+.ai-shot:not([inert]) button,
+.ai-shot:not([inert]) a {
+  pointer-events: auto;
+}
+.ai-shot [inert] :is(button, a) {
+  pointer-events: none !important;
+}
+.ai-shot .review-copy,
+.ai-shot .ticket-copy {
+  position: absolute;
+  left: 5%;
+  width: 40%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ai-shot .review-copy {
+  opacity: calc(1 - var(--leave));
+  transform: translateY(calc(-50% - var(--leave) * 32px));
+}
+.case-label,
+.case-paper .paper-head,
+.case-paper small,
+.barcode,
+.scan-finding span,
+.scan-rail span {
+  font: 600 clamp(11px, 0.88cqw, 14px)/1.3 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ai-shot .case-label {
+  color: #b8d4ff;
+  display: block;
+}
+.ai-shot h2 {
+  font-size: min(4.85cqw, 7.6cqh);
+  line-height: 1.035;
+  margin-top: 1.65cqh;
+  letter-spacing: -0.055em;
+}
+.ai-shot h2 span {
+  color: #ffce54;
+}
+.ai-title {
+  transform: translateY(calc(var(--entry, 1) * 26px));
+}
+.ai-index {
+  margin-top: 4cqh;
+  opacity: var(--list);
+  transform: translateY(calc((1 - var(--list)) * 32px));
+}
+.ai-rows {
+  display: grid;
+}
+.ai-rows button {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0 0.2em;
+  text-align: left;
+  color: #bbcdf0;
+  font: 600 clamp(17px, 1.6cqw, 26px) M;
+  letter-spacing: -0.025em;
+  min-height: 8cqh;
+  position: relative;
+  border-bottom: 1px solid #aecbff3b;
+}
+.ai-rows button i {
+  font: 500 0.7em monospace;
+  color: #98b8f7;
+}
+.ai-rows button:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #427dff, #87ddff);
+  transform-origin: 0;
+  transform: scaleX(var(--meter, 0));
+  opacity: 0.45;
+}
+.ai-rows button:last-child:after {
+  background: #ffd062;
+}
+.ai-rows button strong {
+  font: 600 0.84em S;
+  letter-spacing: 0.005em;
+  margin-left: auto;
+  color: #baddff;
+  opacity: var(--matched, 0);
+  transform: translateX(calc((1 - var(--matched, 0)) * 12px));
+}
+.ai-rows button:last-child strong {
+  color: #ffda77;
+}
+.ai-rows button[aria-pressed='true'],
+.ai-rows button:hover {
+  color: white;
+  text-decoration: none;
+}
+.ai-rows button[aria-pressed='true']:after,
+.ai-rows button:hover:after {
+  opacity: 1;
+}
+.ai-rows button[aria-pressed='true'] i {
+  color: #ffda77;
+}
+.ai-rows button:hover span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ai-excerpt {
+  margin: 2.8cqh 0 1.8cqh;
+  min-height: 4.2em;
+  color: #e0ebff;
+  font-size: clamp(16px, 1.44cqw, 23px);
+  line-height: 1.4;
+}
+.scan-nav,
+.ticket-copy > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.scan-nav button,
+.ticket-copy button,
+.ticket-copy a {
+  font-weight: 650;
+  font-size: clamp(15px, 1.32cqw, 20px);
+  padding: 8px 0;
+}
+.scan-nav button:first-child {
+  color: #b8d4ff;
+}
+.scan-nav button:last-child {
+  color: #ffda77;
+}
+.ticket-copy {
+  opacity: var(--arrive);
+  color: #222653;
+  translate: 0 calc((1 - var(--arrive)) * 24px);
+}
+.ticket-copy .case-label,
+.ticket-copy a {
+  color: #2c58b6;
+}
+.ticket-copy h2 {
+  font-size: min(4.27cqw, 7.8cqh);
+}
+.ticket-copy p {
+  margin: 3cqh 0;
+  color: #384b77;
+  font-size: clamp(18px, 1.7cqw, 26px);
+  max-width: 26em;
+}
+.ticket-copy > div {
+  justify-content: start;
+  gap: 2.2cqw;
+}
+.folio {
+  position: absolute;
+  left: 72%;
+  top: 50%;
+  height: min(79cqh, 54cqw);
+  width: min(43cqw, 65cqh);
+  transform: translate(-50%, -50%) scale(calc(1 + 0.042 * var(--handover)));
+  perspective: 1650px;
+  --paper-pad: 8%;
+}
+.case-paper,
+.ticket-paper {
+  position: absolute;
+  inset: 0;
+  color: #192b51;
+  container-type: size;
+  border-radius: calc(5px + 14px * var(--handover));
+  background: linear-gradient(123deg, #fff 0%, #f7fbff 72%, #eef3fb);
+  box-shadow:
+    0 1px 1px #fff9 inset,
+    0 0 0 1px #1329552e,
+    0 4px 9px #0002,
+    0 28px 65px #0314392e;
+}
+.case-paper {
+  transform-origin: 50% 80%;
+  overflow: visible;
+}
+.case-paper:nth-child(1) {
+  z-index: 4;
+}
+.case-paper:nth-child(2) {
+  z-index: 3;
+}
+.case-paper:nth-child(3) {
+  z-index: 2;
+}
+.case-paper:nth-child(4) {
+  z-index: 1;
+}
+.paper-print {
+  position: absolute;
+  inset: 6.6% var(--paper-pad) 5.8%;
+  display: grid;
+  grid-template-rows: 9% 20% 23% 31% 17%;
+  align-items: center;
+  font-size: min(3.7cqw, 3.2cqh);
+}
+.case-paper .paper-head,
+.case-paper .field,
+.doc-figure,
+.paper-foot,
+.doc-swap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.case-paper .paper-head {
+  align-self: stretch;
+  align-items: start;
+  border-bottom: 2px solid #1c345c;
+  color: #264575;
+  font-size: min(2.42cqw, 2.1cqh);
+}
+.case-paper .paper-head span {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.case-paper .paper-head i {
+  height: 1.25em;
+  width: 1.25em;
+  background:
+    linear-gradient(#305fc9, #305fc9) center/34% 100% no-repeat,
+    linear-gradient(#305fc9, #305fc9) center/100% 34% no-repeat;
+}
+.case-paper .paper-head b {
+  letter-spacing: 0.035em;
+}
+.doc-heading h3 {
+  font-size: min(7.85cqw, 7.3cqh);
+  letter-spacing: -0.055em;
+  font-weight: 730;
+  line-height: 1.14;
+}
+.doc-heading p {
+  font-size: 0.84em;
+  margin-top: 0.3em;
+  color: #475c7b;
+}
+.doc-figure {
+  height: 100%;
+  background: #eaf0f9;
+  padding: 0 5%;
+  border-radius: 4px;
+}
+.doc-figure svg {
+  width: 32%;
+  height: 94%;
+  color: #355995;
+}
+.doc-figure b {
+  display: block;
+  font-weight: 660;
+  font-size: 1.15em;
+}
+.doc-figure b + small {
+  margin-top: 0.35em;
+}
+.case-paper small {
+  display: block;
+  font-size: 0.66em;
+  color: #465e80;
+  letter-spacing: 0.09em;
+}
+.doc-section {
+  align-self: start;
+  padding-top: 5cqh;
+}
+.doc-section p {
+  line-height: 1.32;
+  margin-top: 0.4em;
+}
+.doc-stamp {
+  color: #2655b2;
+  transform: rotate(-8deg);
+  text-transform: uppercase;
+  font: 700 0.84em monospace;
+  letter-spacing: 0.08em;
+  border: 3px double;
+  padding: 0.5em;
+  border-radius: 4px;
+}
+.field {
+  padding: 1.45cqh 0;
+  border-block: 1px solid #c7d3e7;
+  margin-top: 1.8cqh;
+}
+.field + .field {
+  border-top: 0;
+  margin: 0;
+}
+.doc-swap {
+  width: 100%;
+  font: 700 1.5em M;
+  margin: 1cqh 0 1.7cqh;
+}
+.doc-swap i {
+  height: 1.5px;
+  position: relative;
+  flex: 1;
+  margin: 0 1em;
+  background: #829bd0;
+}
+.doc-swap i:after {
+  position: absolute;
+  content: '';
+  right: 0;
+  top: 0;
+  transform: translateY(-50%) rotate(45deg);
+  width: 0.35em;
+  height: 0.35em;
+  border: solid #829bd0;
+  border-width: 1.5px 1.5px 0 0;
+}
+.case-paper mark {
+  position: relative;
+  background: transparent;
+  color: #133673;
+  font-weight: 700;
+  isolation: isolate;
+}
+.case-paper mark:before {
+  position: absolute;
+  inset: -0.1em -0.32em;
+  content: '';
+  z-index: -1;
+  background: #b6e3ff;
+  border: 1px solid #368af3;
+  border-radius: 3px;
+  transform-origin: left;
+  transform: scaleX(var(--match, 0));
+}
+.case-paper:last-of-type .doc-section {
+  padding-top: 1.2cqh;
+}
+.case-paper:last-of-type .field {
+  margin: 0;
+  padding: 0.72cqh 0;
+}
+
+.paper-foot {
+  align-self: end;
+  height: 78%;
+  border-top: 1px solid #bbcbe1;
+  padding-top: 1.6cqh;
+}
+.paper-foot > span:first-child {
+  height: 100%;
+  font-size: 0.93em;
+}
+.paper-foot svg {
+  display: block;
+  max-height: 73%;
+  width: 25cqw;
+  color: #244778;
+}
+.barcode {
+  font-size: 0.61em;
+  color: #33486d;
+  text-align: right;
+}
+.barcode:before {
+  content: '';
+  display: block;
+  height: 4cqh;
+  width: 24cqw;
+  margin-bottom: 0.52em;
+  background: repeating-linear-gradient(
+    to right,
+    #263957 0 2%,
+    transparent 2% 3%,
+    #263957 3% 4%,
+    transparent 4% 6%,
+    #263957 6% 10%,
+    transparent 10% 12%,
+    #263957 12% 13%,
+    transparent 13% 16%
+  );
+}
+.scan-rail {
+  position: absolute;
+  top: var(--scan-pos);
+  height: 2px;
+  left: 0;
+  width: 100%;
+  opacity: var(--laser, 0);
+  background: #d7ffff;
+  box-shadow:
+    0 0 3px 1px #2dd7ff,
+    0 0 14px 3px #208bff;
+}
+.scan-rail:before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  height: var(--trail);
+  background: linear-gradient(transparent, #339eff25, #66dcff70);
+}
+.scan-rail span {
+  position: absolute;
+  right: 0.45em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.45cqw;
+  padding: 0.4em 0.6em;
+  background: #1754d1;
+  color: #fff;
+  border: 1px solid #b5faff;
+  border-radius: 4px;
+  box-shadow: 0 0 12px #1b96ff80;
+}
+.ticket-paper {
+  z-index: 5;
+  background: none;
+  box-shadow: none;
+}
+.scan-finding {
+  position: absolute;
+  top: 68.7%;
+  left: 7%;
+  width: 86%;
+  height: 10.8%;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  border: 1.5px dashed #b1760d;
+  border-radius: 6px;
+  background: #fff1c8;
+  color: #694100;
+  opacity: var(--gap);
+  clip-path: inset(0 calc((1 - var(--gap)) * 100%) 0 0);
+  padding: 0 4%;
+}
+.scan-finding > b {
+  font: 750 min(5.1cqw, 4.5cqh) M;
+  border-right: 1px solid #b1760d;
+  padding-right: 0.7em;
+}
+.scan-finding span {
+  font-size: min(2.4cqw, 2cqh);
+}
+.scan-finding strong {
+  display: block;
+  text-transform: none;
+  letter-spacing: -0.025em;
+  font: 710 min(3.8cqw, 3.4cqh) M;
+}
+.ai-shot #ticket {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: stretch;
+  align-items: center;
+  grid-template-rows: 8% 17% repeat(3, 12%) 21% 18%;
+  padding: 5.5% 7%;
+  clip-path: inset(0 0 calc((1 - var(--handover)) * 100%) 0);
+  background: #fff;
+  transform: none;
+  border-top: 6px solid #3264c5;
+  border-radius: 17px;
+  box-shadow: none;
+}
+.ai-shot #ticket .row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25em;
+  align-items: center;
+  font-size: min(3.55cqw, 3.35cqh);
+  padding: 0;
+  height: 100%;
+  line-height: 1.15;
+}
+.ai-shot #ticket h3 {
+  font-size: min(6cqw, 5.05cqh);
+}
+.ai-shot #ticket .tag {
+  font-size: min(2.85cqw, 2.5cqh);
+  color: #375380;
+}
+.ai-shot #ticket :is(.warn, .good) {
+  font-size: min(3.55cqw, 3.1cqh);
+  line-height: 1.25;
+  margin: 0;
+  padding: 0.65em 0.85em;
+}
+.ai-shot #ticket .warn {
+  background: #fff1c8;
+  color: #694100;
+  border: 1px solid #daa132;
+}
+.ai-shot #ticket .actions {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  margin: 0;
+  flex-wrap: nowrap;
+}
+.ai-shot #ticket .btn {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.85em 0.4em;
+  min-height: 0;
+  font-size: min(3.38cqw, 3.08cqh);
+  white-space: normal;
+  background: #214fba;
+  color: white;
+  letter-spacing: -0.02em;
+  justify-content: center;
+}
+.ai-shot #ticket .btn:hover {
+  background: #153880;
+}
+.ai-shot #ticket .minor {
+  background: #fff;
+  color: #214274;
+  border: 1px solid #7896ce;
+}
+.ai-shot #ticket .minor:hover {
+  background: #ecf4ff;
+}
+@container review (max-width:870px) and (height >= 475px) {
+  .ai-shot .review-copy,
+  .ai-shot .ticket-copy {
+    top: 3%;
+    left: 4%;
+    width: 92%;
+    transform: none;
+  }
+  .ai-shot .case-label {
+    font-size: clamp(9px, 2.6cqw, 13px);
+    letter-spacing: 0.04em;
+  }
+  .ai-shot h2 {
+    font-size: min(8.1cqw, 4.7cqh);
+    margin-top: 0.9cqh;
+  }
+  .ai-shot .ticket-copy h2 {
+    font-size: min(7.6cqw, 4.45cqh);
+  }
+  .ticket-copy p {
+    display: none;
+  }
+  .ticket-copy > div {
+    margin-top: 1.3cqh;
+    justify-content: space-between;
+  }
+  .ai-index {
+    margin-top: 1.9cqh;
+  }
+  .ai-rows {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2%;
+  }
+  .ai-rows button {
+    padding: 0.4em 0;
+    min-height: 4.5cqh;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.15em;
+    font: 650 min(3.52cqw, 2.32cqh) S;
+    letter-spacing: -0.018em;
+  }
+  .ai-rows button i {
+    display: none;
+  }
+  .ai-rows button strong {
+    margin: 0;
+    font-size: 0.94em;
+  }
+  .ai-excerpt {
+    display: none;
+  }
+  .scan-nav {
+    position: absolute;
+    bottom: calc(100% + 1.5cqh);
+    right: 0;
+    display: grid;
+    gap: 0;
+    text-align: right;
+    justify-items: end;
+  }
+  .scan-nav button,
+  .ticket-copy button,
+  .ticket-copy a {
+    font-size: min(3.65cqw, 2.5cqh);
+    padding: 0.52em 0;
+  }
+  .folio {
+    top: calc(62% - var(--handover) * 3%);
+    left: 50%;
+    width: min(86cqw, 61cqh);
+    height: min(114cqw, 63cqh);
+  }
+  .case-paper .paper-head {
+    font-size: min(2.58cqw, 2.15cqh);
+  }
+  .paper-print {
+    font-size: min(4.35cqw, 3.48cqh);
+  }
+  .ai-shot #ticket .row {
+    font-size: max(12px, min(4.26cqw, 3.85cqh));
+  }
+  .ai-shot #ticket :is(.warn, .good) {
+    font-size: max(12px, min(4.1cqw, 3.65cqh));
+  }
+  .ai-shot #ticket .btn {
+    font-size: max(11.6px, min(4.06cqw, 3.72cqh));
+  }
+  .ai-shot #ticket .tag {
+    font-size: min(3.34cqw, 2.8cqh);
+  }
+  .ai-shot #ticket h3 {
+    font-size: min(6.6cqw, 5.8cqh);
+  }
+  .scan-finding span {
+    font-size: min(2.9cqw, 2.5cqh);
+  }
+  .scan-finding strong {
+    font-size: min(4.4cqw, 3.6cqh);
+  }
+}
+@container review (height < 475px) {
+  .ai-shot .review-copy,
+  .ai-shot .ticket-copy {
+    left: 3%;
+    width: 42%;
+  }
+  .ai-shot .case-label {
+    font-size: min(1.6cqw, 3.2cqh);
+  }
+  .ai-shot h2 {
+    font-size: min(4.3cqw, 9.5cqh);
+  }
+  .ai-index {
+    margin-top: 3cqh;
+  }
+  .ai-excerpt {
+    display: none;
+  }
+  .ai-rows button {
+    font-size: min(2.25cqw, 5.5cqh);
+    min-height: 11.8cqh;
+  }
+  .scan-nav {
+    margin-top: 2cqh;
+  }
+  .scan-nav button,
+  .ticket-copy button,
+  .ticket-copy a {
+    font-size: min(2.25cqw, 4.8cqh);
+  }
+  .ticket-copy p {
+    font-size: min(2.45cqw, 5.35cqh);
+  }
+  .folio {
+    width: min(43cqw, 102cqh);
+    height: 86cqh;
+    left: 73%;
+  }
+  .paper-print {
+    font-size: 3.75cqh;
+  }
+  .case-paper .paper-head {
+    font-size: 2.9cqh;
+  }
+  .ai-shot #ticket {
+    padding: 3% 7%;
+  }
+  .ai-shot #ticket .row,
+  .ai-shot #ticket :is(.warn, .good) {
+    font-size: 4.3cqh;
+  }
+  .ai-shot #ticket .btn {
+    font-size: 4.2cqh;
+    padding: 0.65em;
+  }
+}
+
+.D .machine canvas {
+  scale: var(--shrink, 1);
+  transform-origin: var(--focus, center);
+}
+
+.ticket-paper:after {
+  content: '';
+  position: absolute;
+  top: calc(100% * var(--handover));
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #a0e4ff;
+  box-shadow:
+    0 0 4px #1b85ff,
+    0 0 14px #006aff;
+  opacity: var(--wipe, 0);
+}
+.ai-shot #ticket .row:first-of-type::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: -8%;
+  right: -8%;
+  height: 20px;
+  background:
+    radial-gradient(circle at 0 50%, #d9e4f8 9px, transparent 10px),
+    radial-gradient(circle at 100% 50%, #d9e4f8 9px, transparent 10px);
+}
+.ai-shot #ticket .row:first-of-type {
+  position: relative;
+  border-bottom: 1.5px dashed #9ab0d7;
+}
+.ai-shot #ticket .row:first-of-type b {
+  background: #eaf1ff;
+  color: #224793;
+  border-radius: 5px;
+  padding: 0.4em 0.6em;
+  font: 600 0.85em monospace;
+}
+@container review (max-width:870px) and (height >= 700px) {
+  .ai-shot .review-copy {
+    top: 5%;
+  }
+  .ai-index {
+    margin-top: 2.6cqh;
+  }
+  .ai-shot .ticket-copy {
+    top: 3%;
+  }
+  .ticket-copy p {
+    display: block;
+    margin: 1.5cqh 0;
+    font-size: clamp(14px, 4.1cqw, 18px);
+    line-height: 1.28;
+    max-width: 100%;
+  }
+  .ticket-copy > div {
+    margin-top: 0;
+  }
+  .folio {
+    top: calc(63% - var(--handover) * 1%);
+    height: min(118cqw, 63cqh);
+  }
+}
+
+@container review (width < 870px) and (height >= 700px) and (aspect-ratio > 0.61) {
+  .ticket-copy p {
+    display: none;
+  }
+  .ticket-copy > div {
+    margin-top: 2cqh;
+  }
+}
+@container review (width >= 870px) and (height < 570px) {
+  .ai-rows button {
+    min-height: 7.35cqh;
+  }
+  .ai-excerpt {
+    margin: 2cqh 0 1cqh;
+  }
+}
+.D .hero:after {
+  will-change: opacity;
+}
+.folio {
+  will-change: transform;
+}
+
+.ai-shot .ticket-paper {
+  transform: translateZ(0);
+}

@@ -1,0 +1,476 @@
+.lens-run {
+  height: clamp(1460px, 245svh, 2760px);
+  position: relative;
+  pointer-events: none;
+  z-index: -1;
+}
+.lens-run i {
+  position: absolute;
+  top: calc(-1 * var(--scene-height, 100vh));
+}
+.lens-run i + i {
+  top: calc(36% - var(--scene-height, 100vh));
+}
+.still .lens-run,
+.posteronly .lens-run {
+  height: 0;
+}
+.record-map .trace-file {
+  transform-origin: center;
+}
+.record-map {
+  --leave-map: 1;
+}
+.record-map .wiring,
+.record-map .trace-summary,
+.record-map .trace-heading {
+  opacity: calc(var(--leave-map) * var(--reveal));
+}
+.record-map .trace-open {
+  opacity: calc(var(--leave-map) * var(--settle));
+}
+.record-map .trace-result {
+  opacity: calc(var(--leave-map) * var(--match));
+}
+.record-map .trace-heading {
+  transform: translateY(calc((var(--leave-map) - 1) * 4cqh));
+}
+.record-map .trace-summary {
+  transform: translateY(calc((1 - var(--leave-map)) * 4cqh));
+}
+.record-map .ai-junction {
+  z-index: 2;
+}
+.lens-story {
+  --ink: #162853;
+  --blue: #275cc7;
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  height: calc(100svh - 76px);
+  min-height: 495px;
+  overflow: clip;
+  background: radial-gradient(ellipse at 76% 48%, #c6ddff 0%, #eef5ff 43%, #fafcff 74%);
+  container: optics / size;
+}
+.helios > .lens-story {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  height: 100%;
+  background: none;
+}
+.lens-story:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(#316cdc25 1px, transparent 1.1px) center / 22px 22px;
+  mask-image: linear-gradient(105deg, transparent 26%, #000 74%);
+  opacity: var(--enter-art, 1);
+}
+.helios > .lens-story:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 76% 48%, #c6ddff 0%, #eef5ff 43%, #fafcff 74%);
+  opacity: var(--enter-art);
+}
+.lens-frame {
+  width: min(86%, 1460px, 188cqh);
+  margin: auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 45% 52%;
+  justify-content: space-between;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  row-gap: clamp(16px, 3.6cqh, 40px);
+}
+.lens-title,
+.lens-steps,
+.lens-cta {
+  opacity: var(--enter-copy, 1);
+  transform: translateY(calc(36px * (1 - var(--enter-copy, 1))));
+}
+.lens-title small {
+  display: block;
+  font: 650 clamp(11px, min(1cqw, 1.6cqh), 15px)/1.2 monospace;
+  letter-spacing: 0.078em;
+  color: #325897;
+  text-transform: uppercase;
+  margin-bottom: 2cqh;
+}
+.lens-title h2 {
+  font-size: min(5cqw, 8.6cqh, 84px);
+  letter-spacing: -0.056em;
+  line-height: 1.02;
+}
+.lens-title h2 span {
+  color: var(--blue);
+  display: block;
+}
+.lens-visual {
+  align-self: center;
+  grid-area: 1/2/4/3;
+  width: min(100%, 83cqh);
+  aspect-ratio: 1;
+  justify-self: center;
+  pointer-events: none;
+}
+.lens-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font:
+    700 22px M,
+    Arial,
+    sans-serif;
+  fill: #152f62;
+  letter-spacing: -0.035em;
+}
+.lf-title {
+  font-size: 32px;
+  letter-spacing: -0.05em;
+}
+.lf-large {
+  font-size: 43px;
+  font-weight: 800;
+}
+.lf-mid {
+  font-size: 31px;
+}
+.lf-micro {
+  font: 700 14px monospace;
+  letter-spacing: 0.055em;
+  fill: #405b87;
+}
+.lf-dial {
+  opacity: var(--enter-art, 1);
+}
+.lf-stack {
+  filter: drop-shadow(0 22px 18px #133e902e) drop-shadow(0 3px 4px #112d5524);
+}
+.lf-loupe {
+  filter: drop-shadow(3px 11px 6px #0a235938) drop-shadow(2px 3px 2px #162e5726);
+}
+.lens-steps {
+  grid-area: 2/1;
+  border-top: 1px solid #b6ccef;
+}
+.lens-steps button {
+  width: 100%;
+  position: relative;
+  text-align: left;
+  color: #40567a;
+  padding: 0;
+  display: flex;
+  gap: min(1.5cqw, 26px);
+  align-items: center;
+  font: 650 min(1.7cqw, 2.98cqh, 29px)/1.16 M;
+  min-height: min(8cqh, 88px);
+  letter-spacing: -0.035em;
+  border-bottom: 1px solid #c3d5f0;
+  transition: color 0.2s;
+}
+.lens-steps button b {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  aspect-ratio: 1;
+  font: 700 0.65em monospace;
+  letter-spacing: 0.03em;
+  border-radius: 50%;
+  box-sizing: content-box;
+  padding: 0.38em;
+  background: #e6efff;
+  color: #254e99;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.lens-steps button i {
+  margin-left: auto;
+  margin-right: .52em;
+  font: 500 0.94em S;
+  opacity: 0.65;
+  transition: transform 0.25s;
+}
+.lens-steps button:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: none;
+}
+.lens-steps button:hover b {
+  background: #c9deff;
+}
+.lens-steps button[aria-pressed='true'] {
+  border-color: transparent;
+  color: var(--ink);
+}
+.lens-steps button[aria-pressed='true'] b {
+  background: #285dc9;
+  color: white;
+}
+.lens-steps button[aria-pressed='true'] i {
+  transform: rotate(45deg);
+  color: #2050b5;
+  opacity: 1;
+}
+.lens-note {
+  display: none;
+  padding: 0 3% 0 calc(min(1.5cqw, 26px) + 1.534 * min(1.7cqw, 2.98cqh, 29px));
+  border-bottom: 1px solid #aac4f0;
+  font-size: clamp(15px, min(1.44cqw, 2.46cqh), 23px);
+  height: 5.25em;
+  color: #405578;
+}
+.lens-note h3 {
+  display: none;
+}
+.lens-note p {
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.lens-steps button[aria-pressed='true'] + .lens-note {
+  display: block;
+}
+.lens-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25em;
+  padding: 0.83em 1.35em;
+  background: #1b2854;
+  color: white;
+  font: 700 clamp(14px, min(1.23cqw, 2.05cqh), 18px)/1.2 M;
+  border-radius: 9px;
+  transition: background 0.2s;
+}
+.lens-cta span {
+  font-size: 1.3em;
+  line-height: 1;
+  transition: translate 0.23s;
+}
+.lens-cta:hover {
+  background: #214eaf;
+  text-decoration: none;
+}
+.lens-cta:hover span {
+  translate: 3px;
+}
+/* One row of four selectors keeps the magnified field and caption together. */
+@container optics (aspect-ratio < 1.22) or (width < 850px) or (height < 535px) {
+  .lens-frame {
+    width: 91%;
+    row-gap: min(2.6cqh, 24px);
+    grid-template-columns: 49% 48%;
+  }
+  .lens-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: min(1.7cqh, 16px) 8px;
+    border: none;
+  }
+  .lens-steps button {
+    height: clamp(36px, 6cqh, 55px);
+    min-height: 0;
+    justify-content: center;
+    border-color: #b2c9ee;
+    font-size: 16px;
+    padding: 0;
+  }
+  .lens-steps button[aria-pressed='true'] {
+    border-bottom: 3px solid var(--blue);
+  }
+  .lens-steps button b,
+  .lens-steps button:hover b {
+    font-size: 15px;
+    background: none;
+    padding: 0;
+  }
+  .lens-steps button[aria-pressed='true'] b {
+    color: #184399;
+    background: none;
+  }
+  .lens-steps button i {
+    display: none;
+  }
+  .lens-steps button span {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .lens-note {
+    grid-area: 2/1/3/5;
+    padding: 0;
+    border: none;
+    height: 7.2em;
+    font-size: clamp(14px, min(2.8cqh, 2.25cqw), 20px);
+  }
+  .lens-note h3 {
+    display: block;
+    font-size: 1.24em;
+    color: var(--ink);
+    margin: 0 0 0.38em;
+  }
+  .lens-cta {
+    padding: 0.58em 1em;
+    font-size: 14px;
+  }
+}
+@container optics (aspect-ratio < 1.09) {
+  .lens-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(90%, 550px);
+    gap: min(2.2cqh, 20px);
+    text-align: center;
+  }
+  .lens-title small {
+    margin-bottom: 1.2cqh;
+    font-size: clamp(10px, 2.65cqw, 14px);
+  }
+  .lens-title h2 {
+    font-size: min(8cqw, 5.6cqh, 48px);
+  }
+  .lens-title h2 span {
+    display: inline;
+  }
+  .lens-visual {
+    width: min(86cqw, 49cqh);
+    flex: none;
+  }
+  .lens-steps {
+    width: 100%;
+  }
+  .lens-note {
+    font-size: clamp(14px, min(4.45cqw, 2.44cqh), 21px);
+    height: 6.4em;
+  }
+  .lens-note p {
+    text-wrap: balance;
+  }
+  .lens-cta {
+    padding: 0.8em 1.5em;
+  }
+}
+@container optics (aspect-ratio < 1.09) and (height < 650px) {
+  .lens-frame {
+    gap: 1.6cqh;
+  }
+  .lens-visual {
+    width: 42cqh;
+  }
+  .lens-note {
+    height: 7.55em;
+  }
+  .lens-cta {
+    padding: 0.5em 1.2em;
+  }
+}
+@container optics (aspect-ratio >= 1.09) and (height < 430px) {
+  .lens-frame {
+    width: 93%;
+    row-gap: 1.5cqh;
+    grid-template-columns: 54% 43%;
+  }
+  .lens-title small {
+    font-size: 10px;
+  }
+  .lens-title h2 {
+    font-size: min(4cqw, 7cqh);
+  }
+  .lens-title h2 span {
+    display: inline;
+  }
+  .lens-cta {
+    background: none;
+    color: var(--blue);
+    padding: 4px 0;
+  }
+  .lens-cta:hover {
+    background: none;
+  }
+  .lens-note {
+    font-size: clamp(13px, 4.9cqh, 16px);
+  }
+  .lens-art {
+    width: 100%;
+  }
+}
+@media (scripting: none) {
+  .lens-story {
+    height: auto;
+    padding: 52px 0;
+  }
+  .lens-run,
+  .orbit-run,
+  .link-run {
+    display: none;
+  }
+  .lens-frame,
+  .lens-steps,
+  .lens-note,
+  .lens-note h3 {
+    display: block;
+    height: auto;
+  }
+  .lens-visual,
+  .lens-steps button {
+    display: none;
+  }
+  .lens-note {
+    margin: 20px 0;
+    padding: 0;
+  }
+}
+.lens-jump {
+  color: #2151a9;
+  padding: 5px;
+  font: 700 clamp(12px, 1.06cqw, 16px) M;
+}
+@container net (height < 740px) or (aspect-ratio < 1.09) {
+  .lens-jump {
+    position: absolute;
+    clip-path: inset(100%);
+    bottom: 0;
+  }
+  .lens-jump:focus-visible {
+    clip-path: none;
+    background: white;
+  }
+}
+.record-map .paper-print {
+  opacity: var(--ink-fade, 1);
+}
+@container optics (aspect-ratio >= 1.22) and (width >= 850px) and (height >= 535px) {
+  .lens-steps .lens-note {
+    display: block;
+    height: calc(5em * var(--expansion, 0));
+    overflow: hidden;
+    opacity: var(--legible, 0);
+    border: 0;
+    box-shadow: inset 0 -1px 0 #b5cbed;
+  }
+}
+@container optics (aspect-ratio < 1.22) or (width < 850px) or (height < 535px) {
+  .lens-note {
+    opacity: var(--legible, 1);
+  }
+}
+.lens-steps button:focus-visible {
+  outline: 2px solid #2458c1;
+  outline-offset: -1px;
+  border-radius: 6px;
+}
+/* The sticky stage owns its progress. Browser anchoring to a moving label
+   would feed those transforms back into the scroll position. */
+html:not(.still) #story {
+  overflow-anchor: none;
+}

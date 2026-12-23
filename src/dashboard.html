@@ -1,0 +1,17 @@
+<section class="block shade" id="dashboard"><div class="wrap">
+<div class="ey">Evaluation dashboard　 /　 Simulated data</div><h2>See what’s in the sample.</h2><p class="measure">Explore an invented mix of 50 work orders across three service sites. Select a location to filter every chart. These figures illustrate the study design and contain no pilot results.</p>
+<div class="analytics">
+<div class="paneltop"><b>Sample explorer</b><div class="filters"><button data-site="0" aria-pressed="true">All sites</button><button data-site="1">North</button><button data-site="2">Central</button><button data-site="3">South</button></div></div>
+<div class="plots">
+<article class="campus"><div class="plotlabel">Service network · schematic</div>
+<svg viewBox="0 0 400 245" role="img" aria-label="Fictional service area map. Three locations are linked through a central review site.">
+<defs><pattern id="city" width="48" height="32" patternTransform="rotate(-18)" patternUnits="userSpaceOnUse"><rect width="48" height="32" fill="#e8effe"/><path d="M0 0H48 M0 0V32 M14 0V32 M0 21H48" stroke="white" stroke-width="2"/></pattern></defs>
+<rect width="400" height="245" fill="url(#city)"/><path d="M50 -20Q150 90 106 116T190 280" stroke="#adc9ff" stroke-width="25" fill="none"/><path d="M-15 185Q125 70 172 106T395 45M140 -10L206 275M300 -10L249 255" fill="none" stroke="white" stroke-width="8"/>
+<path class="network" d="M108 53Q185 31 232 123Q318 112 320 199" fill="none" stroke="#3971E2" stroke-width="3"/>
+</svg>
+<button data-site="1" class="pinbtn pin1">North</button><button data-site="2" class="pinbtn pin2">Central</button><button data-site="3" class="pinbtn pin3">South</button>
+</article>
+<article><div class="plotlabel">Device family mix</div><div class="donut"><b></b></div><p id="mix"></p></article>
+<article><div class="plotlabel">Configuration changes</div><div class="pie"></div><p id="changes"></p></article>
+<article class="bars"><div class="plotlabel">Orders by service week</div><div id="barset"></div><div class="weeks"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div></article>
+</div><div class="trend"><div><div class="plotlabel">Cumulative sample</div><p id="trendcaption"></p></div><svg viewBox="0 0 480 105" role="img" aria-label="Cumulative order count over five service weeks"></svg></div><div class="paneltop"><span id="scope" role="status"></span><a href="/pilot/#scorecard" class="textlink">View scorecard →</a></div></div></div></section>
